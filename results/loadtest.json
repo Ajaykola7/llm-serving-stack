@@ -1,0 +1,110 @@
+{
+ "max_tokens": 64,
+ "requests": 400,
+ "capacity": {
+  "1": {
+   "tokens_per_second": 577.022245265407,
+   "requests_per_second": 9.015972582271985,
+   "tokens_per_request": 64.0
+  },
+  "4": {
+   "tokens_per_second": 1475.2136274476063,
+   "requests_per_second": 23.05021292886885,
+   "tokens_per_request": 64.0
+  },
+  "16": {
+   "tokens_per_second": 2970.978550712018,
+   "requests_per_second": 46.421539854875284,
+   "tokens_per_request": 64.0
+  }
+ },
+ "slots": {
+  "requests_per_second": 32.495077898412696,
+  "1": {
+   "requests": 400,
+   "left_early": 0,
+   "served": 400,
+   "refused": 0,
+   "first_token_mean": 16.669888833559998,
+   "first_token_p95": 31.459409917000002,
+   "finished_mean": 16.7806936980675,
+   "finished_p95": 31.56786416700001,
+   "tokens_received": 25600
+  },
+  "4": {
+   "requests": 400,
+   "left_early": 0,
+   "served": 400,
+   "refused": 0,
+   "first_token_mean": 2.8555720535599995,
+   "first_token_p95": 5.289292584000009,
+   "finished_mean": 3.0309994953175,
+   "finished_p95": 5.461102125000011,
+   "tokens_received": 25600
+  },
+  "16": {
+   "requests": 400,
+   "left_early": 0,
+   "served": 400,
+   "refused": 0,
+   "first_token_mean": 0.023207489590000102,
+   "first_token_p95": 0.13019691600000272,
+   "finished_mean": 0.32019738489250055,
+   "finished_p95": 0.4970087919999884,
+   "tokens_received": 25600
+  }
+ },
+ "hang_ups": {
+  "requests_per_second": 41.77938586938776,
+  "share_leaving": 0.4,
+  "cancelled": {
+   "requests": 400,
+   "left_early": 159,
+   "served": 241,
+   "refused": 0,
+   "first_token_mean": 0.005865462813277894,
+   "first_token_p95": 0.007676000000003569,
+   "finished_mean": 0.283274382257262,
+   "finished_p95": 0.4026302500000156,
+   "tokens_received": 16219,
+   "tokens_computed": 16280.0
+  },
+  "kept computing": {
+   "requests": 400,
+   "left_early": 159,
+   "served": 241,
+   "refused": 0,
+   "first_token_mean": 0.2562907331991698,
+   "first_token_p95": 0.5264882920000105,
+   "finished_mean": 0.6245158613443988,
+   "finished_p95": 0.9071323750000033,
+   "tokens_received": 16219,
+   "tokens_computed": 25600.0
+  }
+ },
+ "overload": {
+  "requests_per_second": 69.63230978231293,
+  "line of 16": {
+   "requests": 600,
+   "left_early": 0,
+   "served": 384,
+   "refused": 216,
+   "first_token_mean": 0.3149355697864593,
+   "first_token_p95": 0.378291417000014,
+   "finished_mean": 0.685124883164063,
+   "finished_p95": 0.7551770420000139,
+   "tokens_received": 24566
+  },
+  "endless line": {
+   "requests": 600,
+   "left_early": 0,
+   "served": 600,
+   "refused": 0,
+   "first_token_mean": 2.7013369381900008,
+   "first_token_p95": 5.1674995000000195,
+   "finished_mean": 3.073638390966667,
+   "finished_p95": 5.536365375000003,
+   "tokens_received": 38390
+  }
+ }
+}
