@@ -63,6 +63,8 @@ def parse_completion(body):
         fields = json.loads(body.decode("utf-8"))
     except (ValueError, UnicodeDecodeError):
         raise BadRequest(400, "the body is not JSON")
+    except RecursionError:                                                # e.g. 60,000 "[": the client still gets a 400
+        raise BadRequest(400, "the body is nested too deeply")
     if not isinstance(fields, dict) or not isinstance(fields.get("prompt"), str):
         raise BadRequest(400, 'the body must be an object with a string "prompt"')
     out = {"prompt": fields["prompt"], "max_tokens": fields.get("max_tokens", 64), "temperature": fields.get("temperature", 0.8),

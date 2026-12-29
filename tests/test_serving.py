@@ -235,6 +235,11 @@ class Parsing(unittest.TestCase):
             with self.assertRaises(web.BadRequest, msg=body):
                 web.parse_completion(body)
 
+    def test_deeply_nested_body_is_a_400(self):
+        with self.assertRaises(web.BadRequest) as caught:
+            web.parse_completion(b"[" * 60000)                           # under the 64 KB body limit
+        self.assertEqual(caught.exception.status, 400)
+
     def test_framing(self):
         data = web.response(429, {"error": "full"}, extra=("Retry-After: 1",))
         head, _, body = data.partition(b"\r\n\r\n")
