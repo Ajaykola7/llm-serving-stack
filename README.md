@@ -5,6 +5,9 @@ that batches requests continuously, cancellation when a client goes away, a boun
 instead of stalling, and metrics. Standard library and PyTorch only, around a GPT trained in this repository, and
 load-tested over real sockets.
 
+![Tokens a second with 1, 4 and 16 slots; waiting times at the same load; tokens computed and received when
+clients hang up; waiting times under overload with a bounded and an endless line](docs/overview.png)
+
 On a laptop CPU, decoding 16 requests together serves 2,971 tokens a second, against 577 one at a time. When a
 burst of 400 requests arrives at 32 a second, the mean wait for the first token is 16.7 seconds with one slot, 2.9
 with four and 0.023 with sixteen. When 40% of clients hang up after five tokens, cancelling their requests saves 36%
@@ -14,9 +17,6 @@ of the rest their first token within 0.38 seconds; an endless line refuses nobod
 than five seconds for theirs.
 
 ## Results
-
-![Tokens a second with 1, 4 and 16 slots; waiting times at the same load; tokens computed and received when
-clients hang up; waiting times under overload with a bounded and an endless line](docs/overview.png)
 
 Every number is measured over real sockets: the load test starts the server as its own process and opens one
 connection per request. Each request asks for 64 tokens, streamed. The model has 5.8 million parameters and runs on
