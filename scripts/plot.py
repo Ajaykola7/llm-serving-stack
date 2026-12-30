@@ -69,7 +69,7 @@ def main():
         axis.set_ylim(low, high * (2.0 if axis.get_yscale() == "log" else 1.12))
     figure.tight_layout()
     arguments.out.parent.mkdir(exist_ok=True)
-    figure.savefig(arguments.out, dpi=120)
+    figure.savefig(arguments.out, dpi=120, metadata={"Software": None})
 
 
 if __name__ == "__main__":
